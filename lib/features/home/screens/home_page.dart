@@ -69,37 +69,32 @@ class HomePage extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 30),
-                      BlocProvider(
-                        create: (BuildContext context) {
-                          return WaterCubit();
+                      BlocBuilder<WaterCubit, WaterState>(
+                        builder: (context, state) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ProgressTile(
+                                title: "مياه",
+                                value:
+                                    "${(state.waterIntake / 1000).toStringAsFixed(1)}L / ${(state.goal / 1000).toStringAsFixed(1)}L",
+                                progress: state.progress.clamp(0.0, 1.0),
+                                icon: Icons.water_drop_outlined,
+                                color: const Color(0xFF63D3FF),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  _WaterButton(amount: 250, label: "250ml"),
+                                  _WaterButton(amount: 500, label: "500ml"),
+                                  _WaterButton(amount: 1000, label: "1L"),
+                                ],
+                              ),
+                            ],
+                          );
                         },
-                        child: BlocBuilder<WaterCubit, WaterState>(
-                          builder: (context, state) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                ProgressTile(
-                                  title: "مياه",
-                                  value:
-                                      "${(state.waterIntake / 1000).toStringAsFixed(1)}L / ${(state.goal / 1000).toStringAsFixed(1)}L",
-                                  progress: state.progress.clamp(0.0, 1.0),
-                                  icon: Icons.water_drop_outlined,
-                                  color: const Color(0xFF63D3FF),
-                                ),
-                                const SizedBox(height: 12),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    _WaterButton(amount: 250, label: "250ml"),
-                                    _WaterButton(amount: 500, label: "500ml"),
-                                    _WaterButton(amount: 1000, label: "1L"),
-                                  ],
-                                ),
-                              ],
-                            );
-                          },
-                        ),
                       ),
 
                       const SizedBox(height: 16),

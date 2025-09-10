@@ -1,48 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'dart:ui';
+import 'package:go_router/go_router.dart';
 
-import 'package:s/core/theme/app_theme.dart';
-import 'package:s/features/challenges/screens/challenges_page.dart';
-import 'package:s/features/home/screens/home_page.dart'; // تأكد من استدعاء الصفحة المحدثة
-import 'package:s/features/profile/screens/profile_page.dart';
-import 'package:s/features/workouts/screens/workout_page.dart';
+class MishwarApp extends StatelessWidget {
+  final Widget child;
 
-class MishwarApp extends StatefulWidget {
-  const MishwarApp({super.key});
-
-  @override
-  State<MishwarApp> createState() => _MishwarAppState();
-}
-
-class _MishwarAppState extends State<MishwarApp> {
-  int _currentIndex = 0;
-
-  final List<Widget> _screens = const [
-    HomePage(),
-    ChallengesPage(),
-    WorkoutsPage(),
-    ProfilePage(),
-  ];
+  const MishwarApp({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: Scaffold(
-        extendBody: true,
-        body: _screens[_currentIndex],
-        bottomNavigationBar: CustomBottomNavBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
-        ),
+    final String location = GoRouterState.of(context).uri.toString();
+    int currentIndex = _getIndex(location);
+
+    return Scaffold(
+      extendBody: true,
+      body: child,
+      bottomNavigationBar: CustomBottomNavBar(
+        currentIndex: currentIndex,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              context.go('/');
+              break;
+            case 1:
+              context.go('/challenges');
+              break;
+            case 2:
+              context.go('/workouts');
+              break;
+            case 3:
+              context.go('/profile');
+              break;
+          }
+        },
       ),
     );
+  }
+
+  int _getIndex(String location) {
+    if (location.startsWith('/challenges')) return 1;
+    if (location.startsWith('/workouts')) return 2;
+    if (location.startsWith('/profile')) return 3;
+    return 0;
   }
 }
 
