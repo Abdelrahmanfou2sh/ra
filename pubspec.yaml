@@ -9,7 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
   flutter_lucide: ^1.6.2
+  get_it: ^8.2.0
+  go_router: ^16.2.1
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
